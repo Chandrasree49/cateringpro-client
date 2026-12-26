@@ -1,6 +1,6 @@
-# CaterPro Client
+# Project Name
 
-Frontend web application for **CaterPro – Catering Service Management Platform** (`Assignment-10_CAT_0015`).
+CaterPro
 
 ## Purpose
 Connects event hosts with verified catering businesses through transparent fixed-price catering packages, complete embedded menus, booking progress tracking, pay-after-completion Stripe payments, role-based dashboards, and the AI-powered **CaterPro Assistant**.
