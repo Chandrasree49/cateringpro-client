@@ -18,3 +18,4 @@ Integrations: Stripe Checkout & Webhooks, Gemini API (@google/genai), ImgBB Clou
 1. Role-Based Authentication & Server-Side Security
 2. Advanced Package Search, Filtering & Dynamic Sorting
 3. End-to-End Fixed-Price Booking & Event Workflow
+4. Manager Portal, Embedded Menus & ImgBB Cloud Upload
