@@ -61,8 +61,8 @@ export default function RegisterPage() {
       }
 
       clearCachedJwt();
-      toast.success("Account created! Welcome to CaterPro.");
-      router.push("/dashboard/customer");
+      toast.success("Account created! Please sign in to continue.");
+      router.push("/login");
       router.refresh();
     } catch {
       toast.error("Registration failed. Please try again.");

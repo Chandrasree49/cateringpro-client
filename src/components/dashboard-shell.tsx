@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Briefcase,
   CalendarCheck,
+  ChevronDown,
   CreditCard,
   FolderKanban,
   Home,
@@ -70,6 +71,18 @@ export function DashboardShell({
   const router = useRouter();
   const { data: session, isPending } = useSession();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+        setProfileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   const user = session?.user as
     | { name?: string; email?: string; image?: string; role?: UserRole }
@@ -214,24 +227,81 @@ export function DashboardShell({
             <p className="text-sm font-semibold text-[#14332A]">{roleLabel}</p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-semibold text-[#14332A] leading-tight">
-                {user?.name ?? "User"}
-              </p>
-              <p className="text-xs text-[#5B6762] leading-tight">{user?.email}</p>
-            </div>
-            {user?.image ? (
-              <img
-                src={user.image}
-                alt={user.name ?? "User"}
-                className="h-9 w-9 rounded-full border border-[#E5E1D8] object-cover"
+          <div className="relative" ref={profileRef}>
+            <button
+              type="button"
+              onClick={() => setProfileOpen((v) => !v)}
+              className="flex items-center gap-3 rounded-full border border-transparent py-1 pl-2 pr-2 transition hover:border-[#E5E1D8] hover:bg-[#FAF8F4] cursor-pointer"
+              aria-haspopup="menu"
+              aria-expanded={profileOpen}
+            >
+              <div className="hidden text-right sm:block">
+                <p className="text-sm font-semibold text-[#14332A] leading-tight">
+                  {user?.name ?? "User"}
+                </p>
+                <p className="text-xs text-[#5B6762] leading-tight">{user?.email}</p>
+              </div>
+              {user?.image ? (
+                <img
+                  src={user.image}
+                  alt={user.name ?? "User"}
+                  className="h-9 w-9 rounded-full border border-[#E5E1D8] object-cover"
+                />
+              ) : (
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#14332A] text-xs font-bold text-white">
+                  {(user?.name?.[0] ?? "U").toUpperCase()}
+                </span>
+              )}
+              <ChevronDown
+                className={cn(
+                  "h-4 w-4 text-[#5B6762] transition-transform",
+                  profileOpen && "rotate-180",
+                )}
               />
-            ) : (
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#14332A] text-xs font-bold text-white">
-                {(user?.name?.[0] ?? "U").toUpperCase()}
-              </span>
-            )}
+            </button>
+
+            {profileOpen ? (
+              <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border border-[#E5E1D8] bg-white shadow-xl">
+                <div className="border-b border-[#F0ECE2] bg-[#FAF8F4] px-4 py-3">
+                  <p className="truncate text-sm font-semibold text-[#14332A]">
+                    {user?.name ?? "User"}
+                  </p>
+                  <p className="truncate text-xs text-[#5B6762]">{user?.email}</p>
+                  <span className="mt-1.5 inline-block rounded-full bg-[#EDF2EE] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#14332A]">
+                    {role}
+                  </span>
+                </div>
+                <div className="p-1.5">
+                  <Link
+                    href={`/dashboard/${role}/profile`}
+                    onClick={() => setProfileOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#14332A] transition hover:bg-[#EDF2EE]"
+                  >
+                    <Settings className="h-4 w-4 text-[#C26D3A]" />
+                    Profile Settings
+                  </Link>
+                  <Link
+                    href="/"
+                    onClick={() => setProfileOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#14332A] transition hover:bg-[#EDF2EE]"
+                  >
+                    <Home className="h-4 w-4 text-[#5B6762]" />
+                    Back to Website
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      void handleLogout();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-rose-600 transition hover:bg-rose-50 cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                  </button>
+                </div>
+              </div>
+            ) : null}
           </div>
         </header>
 

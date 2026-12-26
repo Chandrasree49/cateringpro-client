@@ -45,18 +45,38 @@ export default function ManagerPackagesPage() {
   const [isAvailable, setIsAvailable] = useState(true);
   const [menuItems, setMenuItems] = useState<MenuItem[]>([emptyMenuItem()]);
 
+  async function loadCategories() {
+    try {
+      const cRes = await apiRequest<CategoryItem[]>("/api/categories");
+      const list = cRes.data ?? [];
+      setCategories(list);
+      if (!categoryId && list[0]?._id) setCategoryId(list[0]._id);
+      return list;
+    } catch {
+      return [] as CategoryItem[];
+    }
+  }
+
   async function loadAll() {
     setLoading(true);
     try {
-      const [pRes, cRes] = await Promise.all([
+      const [pResult, cResult] = await Promise.allSettled([
         apiRequest<PackageItem[]>("/api/packages/manager/mine", { auth: true }),
         apiRequest<CategoryItem[]>("/api/categories"),
       ]);
-      setPackages(pRes.data ?? []);
-      setCategories(cRes.data ?? []);
-      if (!categoryId && cRes.data?.[0]?._id) setCategoryId(cRes.data[0]._id);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to load packages");
+
+      if (cResult.status === "fulfilled") {
+        const list = cResult.value.data ?? [];
+        setCategories(list);
+        if (!categoryId && list[0]?._id) setCategoryId(list[0]._id);
+      }
+
+      if (pResult.status === "fulfilled") {
+        setPackages(pResult.value.data ?? []);
+      } else {
+        const err = pResult.reason;
+        toast.error(err instanceof Error ? err.message : "Failed to load your packages");
+      }
     } finally {
       setLoading(false);
     }
@@ -71,6 +91,11 @@ export default function ManagerPackagesPage() {
     setName("");
     setDescription("");
     setCategoryId(categories[0]?._id ?? "");
+    if (categories.length === 0) {
+      void loadCategories().then((list) => {
+        if (list[0]?._id) setCategoryId(list[0]._id);
+      });
+    }
     setImageUrl("");
     setExtraImages("");
     setPricePerPerson(500);

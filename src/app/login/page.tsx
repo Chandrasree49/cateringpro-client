@@ -38,8 +38,11 @@ function LoginForm() {
 
       clearCachedJwt();
       toast.success("Welcome back to CaterPro!");
-      const role = (result.data?.user as { role?: string } | undefined)?.role;
-      router.push(nextUrl || getDashboardPath(role));
+      const role = (result.data?.user as { role?: string } | undefined)?.role ?? "customer";
+      const dashboardPath = getDashboardPath(role);
+      const isCrossRoleDashboard =
+        nextUrl?.startsWith("/dashboard/") && !nextUrl.startsWith(dashboardPath);
+      router.push(!nextUrl || isCrossRoleDashboard ? dashboardPath : nextUrl);
       router.refresh();
     } catch {
       toast.error("Login failed. Please check your credentials.");
