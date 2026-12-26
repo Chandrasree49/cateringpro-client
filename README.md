@@ -15,3 +15,4 @@ Integrations: Stripe Checkout & Webhooks, Gemini API (@google/genai), ImgBB Clou
 
 ## 5 Key Features of CaterPro
 
+1. Role-Based Authentication & Server-Side Security
