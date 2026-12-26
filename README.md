@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CaterPro Client
 
-## Getting Started
+Frontend web application for **CaterPro – Catering Service Management Platform** (`Assignment-10_CAT_0015`).
 
-First, run the development server:
+## Purpose
+Connects event hosts with verified catering businesses through transparent fixed-price catering packages, complete embedded menus, booking progress tracking, pay-after-completion Stripe payments, role-based dashboards, and the AI-powered **CaterPro Assistant**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Live URL
+- Live Client URL: *(add your deployed client URL here)*
+- Server API URL: *(add your deployed server URL here)*
+
+## Key Features
+- Custom **Herb & Saffron Atelier** visual identity (`Playfair Display` + `Plus Jakarta Sans`)
+- **BetterAuth** authentication with MongoDB Adapter, **JWT plugin**, and Google OAuth
+- Role-based dashboards: **Customer**, **Catering Manager**, and **Admin**
+- Backend-powered search, category/price filtering, sorting, and pagination on `/packages`
+- Embedded menu items inside catering packages (no separate menu management page)
+- **Pay-After-Service-Completion** workflow with Stripe Checkout & server-side verification
+- **Recharts** visualizations powered by MongoDB aggregation pipelines
+- **CaterPro Assistant** AI chatbot grounded in real available package data
+- Responsive layout, Framer Motion animations, Sonner toast notifications, custom 404 & 403 pages
+
+## NPM Packages Used
+- `next`, `react`, `react-dom`, `tailwindcss`
+- `better-auth`, `@better-auth/mongo-adapter`, `mongodb`
+- `framer-motion`
+- `lucide-react`
+- `recharts`
+- `sonner`
+- `zod`, `clsx`, `tailwind-merge`
+
+## Environment Variables
+Create `.env.local` (or `.env`) with:
+```env
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:5000
+DB_URI=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+NEXT_PUBLIC_IMGBB_API_KEY=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+```bash
+npm install
+npm run dev
+npm run build
+npm run start
+```
