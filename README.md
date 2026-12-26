@@ -2,8 +2,9 @@
 
 CaterPro
 
-## Purpose
-Connects event hosts with verified catering businesses through transparent fixed-price catering packages, complete embedded menus, booking progress tracking, pay-after-completion Stripe payments, role-based dashboards, and the AI-powered **CaterPro Assistant**.
+## Short Description
+
+CaterPro is a modern, full-stack catering service management platform connecting event hosts with verified professional catering businesses. Customers can explore fixed-price catering packages with complete embedded menus, submit booking requests for weddings, corporate events, birthdays, and gatherings, track event progress in real time, and pay securely only after service completion. Powered by Next.js, Express, MongoDB, Better Auth (JWT/JWKS), Stripe Checkout, and the Gemini API, CaterPro features role-based access control, MongoDB aggregation analytics, and an AI-powered catering assistant.
 
 ## Live URL
 - Live Client URL: *(add your deployed client URL here)*
