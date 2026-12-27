@@ -87,7 +87,6 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Auth Actions */}
         <div className="hidden items-center gap-3 md:flex">
           {isPending ? (
             <div className="h-9 w-28 animate-pulse rounded-xl bg-[#ECE7DD]" />
@@ -163,7 +162,7 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile Menu Button */}
+        
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
@@ -174,7 +173,7 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+ 
       {mobileOpen ? (
         <div className="border-t border-[#E5E1D8] bg-white px-4 pb-5 pt-3 md:hidden">
           <nav className="flex flex-col gap-1">

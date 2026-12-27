@@ -23,7 +23,7 @@ export function Footer() {
     <footer className="border-t border-[#23473C] bg-[#14332A] text-[#E6EAE7]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
+      
           <div className="space-y-4">
             <Logo variant="light" />
             <p className="text-sm leading-relaxed text-[#C2CCC8]">
@@ -31,7 +31,7 @@ export function Footer() {
               celebrations with transparent fixed pricing and pay-after-completion peace of mind.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              {/* New X logo (not old Twitter bird) */}
+        
               <a
                 href="https://x.com"
                 target="_blank"
@@ -81,7 +81,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="font-display text-lg font-semibold text-white">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#C2CCC8]">
@@ -113,7 +112,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h3 className="font-display text-lg font-semibold text-white">Contact</h3>
             <ul className="mt-4 space-y-3 text-sm text-[#C2CCC8]">
@@ -132,7 +130,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter (UI only) */}
+         
           <div>
             <h3 className="font-display text-lg font-semibold text-white">Seasonal Newsletter</h3>
             <p className="mt-3 text-sm text-[#C2CCC8]">

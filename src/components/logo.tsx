@@ -31,7 +31,7 @@ export function Logo({ variant = "dark", className }: LogoProps) {
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          {/* Stylized cloche / serving dome mark */}
+         
           <path d="M4 17h16" />
           <path d="M6 17a6 6 0 0 1 12 0" />
           <path d="M12 8V6" />

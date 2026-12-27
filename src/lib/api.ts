@@ -23,7 +23,7 @@ async function getJwtToken(): Promise<string | null> {
     const res = await authClient.token();
     const token = res?.data?.token ?? null;
     if (token) {
-      // Cache for 10 minutes to minimize round-trips to /api/auth/token
+    
       cachedToken = {
         value: token,
         expiresAt: Date.now() + 10 * 60 * 1000,
