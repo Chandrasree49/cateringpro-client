@@ -145,9 +145,9 @@ export default function PackageDetailsPage() {
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-12">
-        {/* LEFT COLUMN: Gallery, Info, Full Menu, Manager, Reviews */}
+      
         <div className="space-y-8 lg:col-span-7">
-          {/* Image Gallery */}
+      
           <div className="space-y-3">
             <div className="aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[#E5E1D8] bg-[#ECE7DD]">
               <img
@@ -174,7 +174,7 @@ export default function PackageDetailsPage() {
             ) : null}
           </div>
 
-          {/* Core Package Details */}
+        
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="rounded-full bg-[#EDF2EE] px-3 py-1 text-xs font-semibold text-[#14332A]">
@@ -206,7 +206,7 @@ export default function PackageDetailsPage() {
             ) : null}
           </div>
 
-          {/* Included Menu Items */}
+      
           <div className="rounded-3xl border border-[#E5E1D8] bg-white p-6 sm:p-8">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14332A] text-[#F0A45F]">
@@ -259,7 +259,7 @@ export default function PackageDetailsPage() {
             </div>
           </div>
 
-          {/* Catering Partner Card */}
+        
           <div className="rounded-3xl border border-[#E5E1D8] bg-white p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C26D3A]">
               Catered By
@@ -303,7 +303,7 @@ export default function PackageDetailsPage() {
             </div>
           </div>
 
-          {/* Reviews */}
+        
           {pkg.reviews && pkg.reviews.length > 0 ? (
             <div className="rounded-3xl border border-[#E5E1D8] bg-white p-6">
               <h2 className="font-display text-2xl font-bold text-[#14332A]">Customer Reviews</h2>
@@ -329,7 +329,7 @@ export default function PackageDetailsPage() {
           ) : null}
         </div>
 
-        {/* RIGHT COLUMN: Sticky Fixed-Price Booking Card */}
+
         <div className="lg:col-span-5">
           <div className="sticky top-24 rounded-3xl border border-[#E5E1D8] bg-white p-6 shadow-lg sm:p-7">
             <div className="flex items-baseline justify-between border-b border-[#F0ECE2] pb-5">
@@ -422,7 +422,7 @@ export default function PackageDetailsPage() {
                 />
               </div>
 
-              {/* Calculation Preview */}
+            
               <div className="rounded-2xl border border-[#DCE3DD] bg-[#EDF2EE] p-4 space-y-2 text-sm">
                 <div className="flex justify-between text-[#5B6762]">
                   <span>
