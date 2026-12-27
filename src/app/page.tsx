@@ -96,7 +96,7 @@ export default function HomePage() {
         setCategories(catRes.data ?? []);
         setReviews(revRes.data ?? []);
       } catch {
-        // Fallback: keep empty states cleanly rendered
+  
       } finally {
         if (active) setLoading(false);
       }
@@ -109,7 +109,7 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. HERO SECTION */}
+
       <section className="relative overflow-hidden border-b border-[#E5E1D8] bg-[#14332A] text-[#FAF8F4]">
         <div
           className="pointer-events-none absolute inset-0 opacity-15"
@@ -203,7 +203,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. FEATURED CATERING PACKAGES (DYNAMIC) */}
+
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -256,7 +256,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. HOW CATERPRO WORKS */}
+  
       <section className="border-y border-[#E5E1D8] bg-[#EDF2EE] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -303,7 +303,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. POPULAR CATERING CATEGORIES */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C26D3A]">
@@ -339,7 +338,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. WHY CHOOSE CATERPRO */}
+    
       <section className="border-t border-[#E5E1D8] bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -371,7 +370,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. CUSTOMER TESTIMONIALS (DYNAMIC) */}
+
       {reviews.length > 0 ? (
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -415,7 +414,6 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* 7. PARTNER CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-3xl bg-[#14332A] px-6 py-14 text-center text-white sm:px-12 md:py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F0A45F]">

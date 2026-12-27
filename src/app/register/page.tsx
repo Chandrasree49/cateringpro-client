@@ -61,7 +61,7 @@ export default function RegisterPage() {
       }
 
       clearCachedJwt();
-      toast.success("Account created! Please sign in to continue.");
+      toast.success ("Account created! Please sign in to continue.");
       router.push("/login");
       router.refresh();
     } catch {
@@ -88,7 +88,7 @@ export default function RegisterPage() {
   return (
     <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl items-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid w-full overflow-hidden rounded-3xl border border-[#E5E1D8] bg-white shadow-xl lg:grid-cols-2">
-        {/* Visual Side */}
+        
         <div className="relative hidden flex-col justify-between bg-[#14332A] p-10 text-white lg:flex">
           <img
             src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=80"
@@ -112,7 +112,7 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Form Side */}
+      
         <div className="p-8 sm:p-10">
           <h2 className="font-display text-3xl font-bold text-[#14332A]">Create Account</h2>
           <p className="mt-2 text-sm text-[#5B6762]">
