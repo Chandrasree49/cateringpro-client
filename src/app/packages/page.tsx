@@ -77,7 +77,7 @@ function PackagesContent() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      {/* Header */}
+      
       <div className="flex flex-col justify-between gap-4 border-b border-[#E5E1D8] pb-8 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C26D3A]">
@@ -96,7 +96,7 @@ function PackagesContent() {
         </div>
       </div>
 
-      {/* Filters Toolbar */}
+      
       <div className="mt-8 rounded-2xl border border-[#E5E1D8] bg-white p-5 shadow-xs">
         <div className="mb-4 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#14332A]">
@@ -116,7 +116,7 @@ function PackagesContent() {
         </div>
 
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-          {/* Search */}
+    
           <div className="relative lg:col-span-2">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6762]" />
             <input
@@ -131,7 +131,7 @@ function PackagesContent() {
             />
           </div>
 
-          {/* Category */}
+      
           <select
             value={category}
             onChange={(e) => {
@@ -148,7 +148,7 @@ function PackagesContent() {
             ))}
           </select>
 
-          {/* Price Range */}
+      
           <div className="grid grid-cols-2 gap-2">
             <input
               type="number"
@@ -174,7 +174,7 @@ function PackagesContent() {
             />
           </div>
 
-          {/* Sort */}
+      
           <select
             value={sort}
             onChange={(e) => {
@@ -191,7 +191,6 @@ function PackagesContent() {
         </div>
       </div>
 
-      {/* Results Grid */}
       <div className="mt-8">
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
