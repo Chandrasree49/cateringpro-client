@@ -194,12 +194,11 @@ export function DashboardShell({
 
   return (
     <div className="flex min-h-screen w-full bg-[#FAF8F4]">
-      {/* Desktop Sidebar */}
+  
       <aside className="hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {sidebarContent}
       </aside>
 
-      {/* Mobile Sidebar Overlay */}
       {sidebarOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="w-72 max-w-[82vw]">{sidebarContent}</div>
@@ -212,7 +211,7 @@ export function DashboardShell({
         </div>
       ) : null}
 
-      {/* Main Content */}
+    
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E5E1D8] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">

@@ -103,7 +103,7 @@ export function AssistantWidget() {
             transition={{ duration: 0.2 }}
             className="mb-3 flex h-[500px] w-[350px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-[#E5E1D8] bg-white shadow-2xl"
           >
-            {/* Header */}
+        
             <div className="flex items-center justify-between bg-[#14332A] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C26D3A]">
@@ -124,7 +124,7 @@ export function AssistantWidget() {
               </button>
             </div>
 
-            {/* Messages */}
+          
             <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAF8F4] p-4">
               {messages.map((msg, idx) => (
                 <div
@@ -181,7 +181,7 @@ export function AssistantWidget() {
               <div ref={endRef} />
             </div>
 
-            {/* Input */}
+      
             <form
               onSubmit={handleSubmit}
               className="flex items-center gap-2 border-t border-[#E5E1D8] bg-white p-3"
