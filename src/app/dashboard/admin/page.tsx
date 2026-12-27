@@ -122,7 +122,7 @@ export default function AdminOverviewPage() {
         />
       </div>
 
-      {/* Charts */}
+    
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6 lg:col-span-7">
           <h2 className="font-display text-xl font-bold text-[#14332A]">Monthly Revenue (BDT)</h2>
@@ -179,7 +179,7 @@ export default function AdminOverviewPage() {
         </div>
       </div>
 
-      {/* Aggregation Tables */}
+    
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6">
           <h2 className="font-display text-xl font-bold text-[#14332A]">Bookings Per Manager</h2>

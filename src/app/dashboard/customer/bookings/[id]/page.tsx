@@ -33,12 +33,12 @@ function BookingDetailsContent() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
-  // Review state
+  
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [reviewing, setReviewing] = useState(false);
 
-  // Issue report state
+
   const [issueText, setIssueText] = useState("");
   const [reporting, setReporting] = useState(false);
 
@@ -57,7 +57,7 @@ function BookingDetailsContent() {
     void loadBooking();
   }, [loadBooking]);
 
-  // Verify Stripe payment session automatically when redirected back from Stripe Checkout
+  
   useEffect(() => {
     const paymentState = searchParams.get("payment");
     const sessionId = searchParams.get("session_id");
@@ -192,7 +192,7 @@ function BookingDetailsContent() {
         Back to My Bookings
       </Link>
 
-      {/* Top Header */}
+    
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E1D8] bg-white p-6 md:flex-row md:items-center">
         <div>
           <p className="font-mono text-xs font-semibold text-[#C26D3A]">{booking.bookingCode}</p>
@@ -232,14 +232,14 @@ function BookingDetailsContent() {
         </div>
       </div>
 
-      {/* Progress Tracker */}
+    
       <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6">
         <h2 className="mb-4 font-display text-xl font-bold text-[#14332A]">Event Progress</h2>
         <BookingProgressTracker status={booking.status} paymentStatus={booking.paymentStatus} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left Details */}
+        
         <div className="space-y-6 lg:col-span-7">
           <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6 space-y-4">
             <h2 className="font-display text-xl font-bold text-[#14332A]">Event Details</h2>
@@ -274,7 +274,7 @@ function BookingDetailsContent() {
             ) : null}
           </div>
 
-          {/* Included Menu */}
+    
           <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6">
             <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold text-[#14332A]">
               <UtensilsCrossed className="h-5 w-5 text-[#C26D3A]" />
@@ -293,7 +293,7 @@ function BookingDetailsContent() {
             </div>
           </div>
 
-          {/* Review Section */}
+        
           {booking.status === "Completed" ? (
             <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6">
               <h2 className="font-display text-xl font-bold text-[#14332A]">
@@ -347,7 +347,7 @@ function BookingDetailsContent() {
           ) : null}
         </div>
 
-        {/* Right Summary & Issue */}
+  
         <div className="space-y-6 lg:col-span-5">
           <div className="rounded-2xl border border-[#E5E1D8] bg-white p-6 space-y-3">
             <h2 className="font-display text-xl font-bold text-[#14332A]">Payment Breakdown</h2>
